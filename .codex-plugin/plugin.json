@@ -1,0 +1,22 @@
+{
+  "name": "mstore-ima",
+  "version": "1.1.10",
+  "description": "A Codex plugin (portable Agent Plugins format) for the unified IMA OpenAPI skill — notes and knowledge base management. IMA Client ID / API Key are read from the LQHD workbench MCP (lqhd-mcp-server, AppData key ima-settings); never from local files or environment variables.",
+  "author": {
+    "name": "M&Store",
+    "email": "mutian_xingcai@outlook.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ima",
+    "knowledge-base",
+    "notes",
+    "workbench",
+    "mcp",
+    "codex"
+  ],
+  "settings": {
+    "agent": "mstore-ima"
+  },
+  "mcpServers": "./.mcp.json"
+}

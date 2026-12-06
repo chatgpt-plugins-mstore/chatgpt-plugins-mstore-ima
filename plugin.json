@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mstore-ima",
+  "version": "1.1.10",
+  "description": "Unified IMA OpenAPI skill (notes + knowledge base). IMA Client ID / API Key are read from the LQHD workbench MCP (lqhd-mcp-server, AppData key ima-settings), never from local files or environment variables.",
+  "author": {
+    "name": "M&Store",
+    "email": "mutian_xingcai@outlook.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ima",
+    "knowledge-base",
+    "notes",
+    "workbench",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json"
+}

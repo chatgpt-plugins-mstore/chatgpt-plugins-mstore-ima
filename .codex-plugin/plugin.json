@@ -1,6 +1,6 @@
 {
-  "name": "mstore-ima",
-  "version": "1.1.11",
+  "name": "mskit-ima",
+  "version": "1.1.12",
   "description": "A Codex plugin for the unified IMA OpenAPI skill — notes and knowledge base management. IMA Client ID / API Key are read from the LQHD workbench MCP (mskit-mcp-ima, AppData key ima-settings); never from local files or environment variables.",
   "author": {
     "name": "Ms&Kit",

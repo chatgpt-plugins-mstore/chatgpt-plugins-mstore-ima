@@ -11,13 +11,13 @@ metadata:
     emoji: 🔧
     requires:
       mcp:
-        - lqhd-mcp-server
+        - mskit-mcp-ima
       appData:
         - ima-settings
   security:
     credentials_usage: |
       This skill reads IMA OpenAPI credentials (Client ID and API Key) from the LQHD
-      workbench AppData key `ima-settings` via the `lqhd-mcp-server` MCP tool
+      workbench AppData key `ima-settings` via the `mskit-mcp-ima` MCP tool
       `get-app-data`. Credentials are NEVER read from local files or environment
       variables, and are never written to disk or logs by this skill.
       Credentials are ONLY sent to the official IMA API endpoint (ima.qq.com) as HTTP headers.
@@ -83,11 +83,11 @@ Unified IMA OpenAPI skill. Currently supports: **notes**, **knowledge-base**.
 
 ## Credential Check
 
-> **凭证唯一来源：** IMA 的 `clientId` / `apiKey` 只从工作台 MCP `lqhd-mcp-server` 的 AppData 键 `ima-settings` 获取。禁止从本地文件（`~/.config/ima/`）读取，禁止写入任何本地文件。MCP 取到的凭证仅通过 options JSON 或临时会话环境变量传给脚本，用完即弃、不落盘。
+> **凭证唯一来源：** IMA 的 `clientId` / `apiKey` 只从工作台 MCP `mskit-mcp-ima` 的 AppData 键 `ima-settings` 获取。禁止从本地文件（`~/.config/ima/`）读取，禁止写入任何本地文件。MCP 取到的凭证仅通过 options JSON 或临时会话环境变量传给脚本，用完即弃、不落盘。
 
 **调用任何 IMA API 前，必须先取凭证：**
 
-1. 调用 MCP `lqhd-mcp-server` 的 `get-app-data` 工具：`{ "key": "ima-settings", "raw": true }`。
+1. 调用 MCP `mskit-mcp-ima` 的 `get-app-data` 工具：`{ "key": "ima-settings", "raw": true }`。
 2. 返回值为一个对象，包含 `clientId` 与 `apiKey`（若字段名为 `client_id` / `api_key` 也兼容）。
 3. 若 MCP 不可用、`ima-settings` 不存在或字段为空：停止，不发起任何 IMA API 调用，并提示用户在工作台设置页填写 IMA Client ID / API Key（AppData 键 `ima-settings`）。不要用本地文件兜底。
 4. 取到的凭证二选一传入脚本：
@@ -97,7 +97,7 @@ Unified IMA OpenAPI skill. Currently supports: **notes**, **knowledge-base**.
 缺少凭证时，`node ima_api.cjs ...` 会以程序错误退出（`code: -100`），并在 stderr 输出对应 `msg`。
 
 > **Security note:** Credentials are only sent as HTTP headers to `ima.qq.com` and never to any other domain, file, or log.
-> **Runtime dependencies:** Check `meta.json` → `required_binaries` and the `lqhd-mcp-server` MCP connection.
+> **Runtime dependencies:** Check `meta.json` → `required_binaries` and the `mskit-mcp-ima` MCP connection.
 
 ## API 调用模板
 

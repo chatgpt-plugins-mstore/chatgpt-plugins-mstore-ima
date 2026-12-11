@@ -1,11 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mstore-ima",
-  "version": "1.1.10",
-  "description": "Unified IMA OpenAPI skill (notes + knowledge base). IMA Client ID / API Key are read from the LQHD workbench MCP (lqhd-mcp-server, AppData key ima-settings), never from local files or environment variables.",
+  "version": "1.1.11",
+  "description": "A Codex plugin for the unified IMA OpenAPI skill — notes and knowledge base management. IMA Client ID / API Key are read from the LQHD workbench MCP (mskit-mcp-ima, AppData key ima-settings); never from local files or environment variables.",
   "author": {
-    "name": "M&Store",
-    "email": "mutian_xingcai@outlook.com"
+    "name": "Ms&Kit",
+    "email": "muyomuku@outlook.com"
   },
   "license": "MIT",
   "keywords": [
@@ -13,7 +13,21 @@
     "knowledge-base",
     "notes",
     "workbench",
-    "mcp"
+    "mcp",
+    "codex"
   ],
-  "mcpServers": "./.mcp.json"
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json",
+      "interface": {
+        "displayName": "ImaKit",
+        "shortDescription": "IMA notes and knowledge base skill for Codex",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ]
+      }
+    }
+  }
 }
